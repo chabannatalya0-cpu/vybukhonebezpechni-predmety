@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інтелект-карта «Вибухонебезпечні предмети та правила поведінки з ними»</title>
+<meta name="description" content="Інтелект-карта за критеріями: місце виявлення, ознаки, вид вибухонебезпечного предмета, наслідки недотримання правил і правила поведінки. З причиново-наслідковими зв'язками.">
+<meta property="og:title" content="Вибухонебезпечні предмети та правила поведінки з ними — інтелект-карта">
+<meta property="og:image" content="banner.jpg">
+<style>
+@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --navy:#0b1a3d; --yellow:#ffd400; --ink:#0b1a3d; --muted:#4b5563; --line:#e3e6ee;
+  --c1:#2563eb; --c2:#d97706; --c3:#7c3aed; --c4:#dc2626; --c5:#15803d;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.4}
+.page{max-width:1592px;margin:0 auto;padding:12px 16px 32px}
+
+/* ---------- шапка ---------- */
+.banner img{width:100%;height:auto;display:block}
+.toolbar{display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 4px}
+.lead{margin:0;font-size:15px;color:var(--muted);max-width:920px}
+.lead b{color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{background:#f1f3f8}
+.btn.primary{background:var(--yellow)}
+.btn.primary:hover{background:#ffe14d}
+.btn:focus-visible,.leaf:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+
+/* ---------- карта ---------- */
+.map-wrap{position:relative;width:100%;margin-top:14px}
+.map{position:relative;width:1560px;transform-origin:0 0;padding:14px 0 18px}
+.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+.root{position:relative;z-index:2;width:740px;margin:0 auto;display:flex;align-items:center;gap:20px;background:var(--navy);color:#fff;border:5px solid var(--yellow);border-radius:28px;padding:20px 28px;box-shadow:0 10px 30px rgba(11,26,61,.22)}
+.root svg{flex:0 0 auto;width:92px;height:80px}
+.root .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#aab6d6}
+.root h1{margin:2px 0 6px;font-size:31px;line-height:1.12;font-weight:800;color:var(--yellow)}
+.root h1 span{display:block;font-size:22px;color:#fff}
+.root p{margin:0;font-size:13.5px;color:#d5dcee;font-weight:500}
+
+.branches{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px;margin-top:112px;align-items:start}
+.branch{position:relative;min-width:0}
+.head{position:relative;background:var(--c);color:#fff;border-radius:18px;padding:16px 14px 12px 16px;box-shadow:0 6px 16px rgba(11,26,61,.16)}
+.head .num{position:absolute;top:-15px;left:-11px;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:800;font-size:18px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.head .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.head .q{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+.head h2{margin:3px 0 0;font-size:18.5px;line-height:1.18;font-weight:800}
+.head .ic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.head .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.head .sum{margin:10px 0 0;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:9px;padding:6px 9px;line-height:1.35}
+
+.leaves{list-style:none;margin:18px 0 0;padding:0 0 0 30px;display:flex;flex-direction:column;gap:10px}
+.leaf{position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:11px;padding:8px 11px 9px;font-size:14px;line-height:1.33;box-shadow:0 1px 3px rgba(11,26,61,.07)}
+.leaf b{display:block;font-weight:700}
+.leaf .why{display:block;margin-top:4px;font-size:13px;color:#475569;font-weight:500}
+.leaf .why i{font-style:normal;font-weight:800;color:var(--c);font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.tag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:.04em;padding:2px 7px;border-radius:6px;margin-bottom:5px}
+.hide-why .leaf{cursor:pointer}
+.hide-why .leaf .why{display:none}
+.hide-why .leaf.open .why{display:block}
+.hide-why .leaf:not(.open)::after{content:"?";position:absolute;right:8px;top:7px;width:20px;height:20px;border-radius:50%;background:#eef1f7;color:var(--muted);font-size:12px;font-weight:800;display:grid;place-items:center}
+
+/* мобільний / вузький режим */
+.map.stacked{width:auto;max-width:760px;margin:0 auto;transform:none!important}
+.map.stacked .root{width:auto;padding:16px 18px;gap:14px;border-radius:22px}
+.map.stacked .root svg{width:60px;height:52px}
+.map.stacked .root h1{font-size:24px}
+.map.stacked .root h1 span{font-size:18px}
+.map.stacked .branches{grid-template-columns:1fr;gap:46px;margin-top:40px}
+.map.stacked .branch + .branch::before{content:"";position:absolute;top:-38px;left:50%;width:22px;height:30px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 30'%3E%3Cpath d='M11 2v22M3 17l8 9 8-9' fill='none' stroke='%230b1a3d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.map.stacked .branches::before{content:"";position:absolute;top:-34px;left:50%;width:22px;height:30px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 30'%3E%3Cpath d='M11 2v22M3 17l8 9 8-9' fill='none' stroke='%230b1a3d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---------- ланцюжок ---------- */
+.sec{margin-top:34px;border-top:3px dashed #d7dce8;padding-top:26px}
+.sec h2{margin:0;font-size:26px;font-weight:800}
+.sec .sec-lead{margin:6px 0 18px;color:var(--muted);font-size:15px}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap}
+.step{flex:1 1 0;min-width:0;background:#fff;border:2px solid var(--c,#cbd2e1);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:8px}
+.step .k{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:2px}
+.step.cause{background:#f1f3f8;border-color:#9aa6bf}
+.step.choice{background:var(--yellow);border-color:var(--navy);justify-content:center;text-align:center;font-weight:800}
+.badge{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:800;display:inline-grid;place-items:center}
+.arr{flex:0 0 34px;align-self:center;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 18'%3E%3Cpath d='M4 9h24M21 3l7 6-7 6' fill='none' stroke='%230b1a3d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px 18px no-repeat}
+.fork{display:grid;gap:14px;margin-top:16px;padding-left:28px;border-left:4px solid var(--navy)}
+.path{border-radius:18px;padding:12px 14px 14px}
+.path.good{background:#ecfdf3;border:2px solid #86d7a5}
+.path.bad{background:#fef1f1;border:2px solid #f2a3a3}
+.path-label{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.path.good .path-label{color:#166534}
+.path.bad .path-label{color:#991b1b}
+.path-label svg{width:22px;height:22px}
+.step.final-good{background:#15803d;color:#fff;border-color:#15803d}
+.step.final-bad{background:#dc2626;color:#fff;border-color:#dc2626}
+
+/* ---------- телефони ---------- */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.phone{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.phone .nr{font-size:34px;font-weight:800;color:var(--yellow);line-height:1}
+.phone .who{font-size:14px;font-weight:700;line-height:1.3}
+.phone .who small{display:block;font-weight:500;color:#c8d1e8;font-size:12.5px}
+.note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--c1)}
+
+@media (max-width:1100px){
+  .flow{flex-direction:column}
+  .arr{flex:0 0 26px;width:100%;transform:rotate(90deg)}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .page{padding:8px 10px 24px}
+  .lead{font-size:14px}
+  .sec h2{font-size:21px}
+  .fork{padding-left:12px}
+  .phones{grid-template-columns:1fr}
+}
+body.exporting .toolbar .btns{display:none}
+
+/* друк: замість інтерактивної сторінки друкуються готові зображення карти */
+.print-only{display:none}
+@page{size:A4 portrait;margin:8mm}
+@media print{
+  .page{display:none}
+  .print-only{display:block}
+  .print-only img{display:block;max-width:100%;max-height:279mm;margin:0 auto;break-after:page}
+  .print-only img:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="banner">
+    <img src="banner.jpg" width="2172" height="724" alt="Вибухонебезпечні предмети та правила поведінки з ними: не підходь, не чіпай, телефонуй 101">
+  </header>
+
+  <div class="toolbar">
+    <p class="lead">Інтелект-карта за 5 критеріями. <b>Номери 1 → 5</b> — порядок міркування (де? → як розпізнати? → що це? → що буде? → як діяти?). <b>Стрілка «→»</b> у кожному пункті показує причину чи наслідок.</p>
+    <div class="btns">
+      <button class="btn" id="toggleWhy" type="button" aria-pressed="false">Режим самоперевірки</button>
+      <a class="btn" href="mind-map.png" download>Завантажити PNG</a>
+      <a class="btn primary" href="mind-map.pdf" download>Завантажити PDF для друку</a>
+    </div>
+  </div>
+
+  <div class="map-wrap" id="mapWrap">
+    <div class="map" id="map">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="root" id="root">
+        <svg viewBox="0 0 92 80" aria-hidden="true"><path d="M46 5 L87 75 H5 Z" fill="#ffd400" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><rect x="41.5" y="27" width="9" height="28" rx="4.5" fill="#0b1a3d"/><circle cx="46" cy="64" r="5" fill="#0b1a3d"/></svg>
+        <div>
+          <div class="kicker">Інтелект-карта</div>
+          <h1>Вибухонебезпечні предмети <span>та правила поведінки з ними</span></h1>
+          <p>Вибухонебезпечний предмет (ВНП) — будь-який боєприпас, вибуховий пристрій чи підозрілий предмет, що за певних умов може вибухнути.</p>
+        </div>
+      </div>
+      <div class="branches" id="branches"></div>
+    </div>
+  </div>
+
+  <section class="sec" id="chain">
+    <h2>Причиново-наслідковий ланцюжок</h2>
+    <p class="sec-lead">Як пов'язані критерії карти: від причини появи ВНП до наслідків нашого вибору. Цифри відповідають гілкам карти.</p>
+    <div class="flow">
+      <div class="step cause"><div><span class="k">Причина</span>Бойові дії, обстріли, окупація територій</div></div>
+      <i class="arr"></i>
+      <div class="step" style="--c:var(--c1)"><span class="badge">1</span><span>ВНП залишаються в землі, воді, будівлях, на узбіччях</span></div>
+      <i class="arr"></i>
+      <div class="step" style="--c:var(--c2)"><span class="badge">2</span><span>Людина помічає ознаки небезпеки</span></div>
+      <i class="arr"></i>
+      <div class="step" style="--c:var(--c3)"><span class="badge">3</span><span>Розпізнає можливий вибухонебезпечний предмет</span></div>
+      <i class="arr"></i>
+      <div class="step choice">Як ти вчиниш?</div>
+    </div>
+
+    <div class="fork">
+      <div class="path good">
+        <div class="path-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#15803d"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Дотримався правил <span class="badge" style="--c:var(--c5)">5</span></div>
+        <div class="flow">
+          <div class="step" style="--c:#86d7a5">Зупинився, не підходив і нічого не чіпав</div>
+          <i class="arr"></i>
+          <div class="step" style="--c:#86d7a5">Повернувся власними слідами в безпечне місце</div>
+          <i class="arr"></i>
+          <div class="step" style="--c:#86d7a5">Зателефонував 101 / 102, попередив інших</div>
+          <i class="arr"></i>
+          <div class="step" style="--c:#86d7a5">Сапери ДСНС знешкодили предмет</div>
+          <i class="arr"></i>
+          <div class="step final-good">Життя і здоров'я збережено</div>
+        </div>
+      </div>
+      <div class="path bad">
+        <div class="path-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dc2626"/><path d="m8 8 8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Порушив правила</div>
+        <div class="flow">
+          <div class="step" style="--c:#f2a3a3">Підійшов, торкнувся, підняв або кинув предмет</div>
+          <i class="arr"></i>
+          <div class="step" style="--c:#f2a3a3">Спрацював підривник — стався вибух</div>
+          <i class="arr"></i>
+          <div class="step" style="--c:#f2a3a3"><span class="badge" style="--c:var(--c4)">4</span><span>Травми, каліцтво, загибель, постраждали люди поруч</span></div>
+          <i class="arr"></i>
+          <div class="step final-bad">Горе для родини, відповідальність за законом</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec phones-sec" id="phones">
+    <h2>Куди телефонувати</h2>
+    <p class="sec-lead">Дзвони лише з безпечної відстані: щонайменше за 100 метрів від предмета.</p>
+    <div class="phones">
+      <div class="phone"><span class="nr">101</span><span class="who">ДСНС<small>рятувальники й сапери</small></span></div>
+      <div class="phone"><span class="nr">102</span><span class="who">Поліція<small>охорона місця знахідки</small></span></div>
+      <div class="phone"><span class="nr">103</span><span class="who">Швидка допомога<small>якщо є постраждалі</small></span></div>
+      <div class="phone"><span class="nr">112</span><span class="who">Єдиний номер<small>усіх екстрених служб</small></span></div>
+    </div>
+    <p class="note">Повідом: <b>що</b> виявив, <b>де</b> (адреса, орієнтири), <b>коли</b>, своє ім'я та номер телефону. Дочекайся фахівців у безпечному місці.</p>
+  </section>
+
+  <footer>
+    Складено за матеріалами пам'яток ДСНС і обласних державних адміністрацій щодо поводження з вибухонебезпечними предметами:
+    <a href="https://odrda.od.gov.ua/wp-content/uploads/2025/06/vybuhonebezpechni-predmety-riznovydy-ta-algorytm-dij-pry-yih-vyyavlenni.pdf" target="_blank" rel="noopener">«Вибухонебезпечні предмети! Різновиди та алгоритм дій при їх виявленні»</a>,
+    <a href="https://kharkivoda.gov.ua/content/documents/855/85408/files/Правила%20поводження.pdf" target="_blank" rel="noopener">«Правила поводження з вибухонебезпечними предметами»</a>.
+  </footer>
+</div>
+
+<div class="print-only" aria-hidden="true">
+  <img src="print-1.jpg" alt="">
+  <img src="print-2.jpg" alt="">
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    pin:'<path d="M12 21.5s7-6.1 7-11.8a7 7 0 1 0-14 0c0 5.7 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/>',
+    eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    layers:'<path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 12.5 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+    alert:'<path d="M7.9 2.5h8.2l5.4 5.4v8.2l-5.4 5.4H7.9l-5.4-5.4V7.9z"/><path d="M12 7.5v6"/><path d="M12 16.8v.2"/>',
+    shield:'<path d="M12 21.5s8-3.6 8-10.2V5.2L12 2.5 4 5.2v6.1c0 6.6 8 10.2 8 10.2z"/><path d="m8.5 11.8 2.5 2.5 4.6-4.8"/>'
+  };
+
+  /* [заголовок пункту, причина / наслідок, позначка] */
+  var BRANCHES = [
+    {n:1, c:'var(--c1)', icon:'pin', q:'Де?', t:'Місце виявлення ВНП / боєприпасу',
+     sum:'Причина: на цих місцях велися бої, були обстріли чи окупація',
+     leaves:[
+      ['Поля, городи, лісосмуги, ліси', 'тут ішли бої та встановлювали мінні загородження'],
+      ['Узбіччя доріг, стежки, мости', 'шляхи руху людей і техніки часто мінують навмисно'],
+      ['Окопи, бліндажі, колишні позиції й блокпости', 'там залишаються покинуті боєприпаси й пастки'],
+      ['Зруйновані та покинуті будівлі, підвали, горища', 'після обстрілів і відступу ворога лишаються нерозірвані снаряди та пастки'],
+      ['Береги річок, водойми, пляжі', 'течія й паводки переносять міни та снаряди'],
+      ['Двори, парки, дитячі майданчики після обстрілів', 'касетні суббоєприпаси розлітаються на велику площу'],
+      ['Місця падіння ракет, дронів та їхніх уламків', 'бойова частина могла не вибухнути'],
+      ['Людні місця: транспорт, вокзали, магазини', 'там можуть залишити саморобний вибуховий пристрій']
+     ]},
+    {n:2, c:'var(--c2)', icon:'eye', q:'Як розпізнати?', t:'Ознаки наявності ВНП / боєприпасу',
+     sum:'Бачиш хоча б одну ознаку → вважай місце небезпечним',
+     leaves:[
+      ['Знаки «Обережно, міни!», червоні трикутники, червоно-білі стрічки', 'територію вже визнано небезпечною'],
+      ['Натягнуті дроти, волосінь, розтяжки поперек стежки', 'вони можуть бути з’єднані з підривником'],
+      ['Порушений ґрунт: свіжоскопана земля, горбики, просідання', 'під ними може бути встановлена міна'],
+      ['Металевий корпус, оперення чи частина предмета стирчить із землі', 'боєприпас міг не вибухнути під час падіння'],
+      ['Вирви, уламки, сліди обстрілу поруч', 'де вибухнув один боєприпас, можуть лежати й нерозірвані'],
+      ['Занедбана місцевість, необроблені поля, загиблі тварини', 'люди уникають цих місць через міни'],
+      ['Предмет «не на своєму місці»: сумка, пакет, іграшка, телефон без власника', 'це може бути замаскована пастка'],
+      ['Дроти, антени, батарейки, звук таймера, запах хімікатів', 'ознаки саморобного вибухового пристрою']
+     ]},
+    {n:3, c:'var(--c3)', icon:'layers', q:'Що це?', t:'Вид ВНП / боєприпасу',
+     sum:'Будь-який із них може вибухнути навіть через багато років',
+     leaves:[
+      ['Протипіхотні міни', 'спрацьовують від натискання ногою чи зачеплення розтяжки'],
+      ['Міни-«пелюстки»', 'маленькі, зелені чи коричневі, схожі на іграшку або листок, тому їх піднімають діти'],
+      ['Протитанкові міни', 'розраховані на техніку, але небезпечні для людини при будь-якому втручанні'],
+      ['Артилерійські снаряди та мінометні міни', 'після падіння можуть не вибухнути, але лишаються бойовими'],
+      ['Ручні гранати', 'небезпечні навіть старі та іржаві'],
+      ['Касетні суббоєприпаси', 'розсіюються на великій площі, частина не вибухає й лежить на поверхні'],
+      ['Нерозірвані ракети, бойові частини дронів та їхні уламки', 'можуть містити вибухівку й токсичні залишки палива'],
+      ['Саморобні вибухові пристрої (СВП) і предмети-пастки', 'маскуються під сумки, іграшки, телефони, побутові речі'],
+      ['Набої, запали, детонатори, піротехніка, сигнальні ракети', 'маленькі, але можуть скалічити руки, очі, обличчя']
+     ]},
+    {n:4, c:'var(--c4)', icon:'alert', q:'Що буде, якщо порушити?', t:'Наслідки недотримання правил',
+     sum:'Необережна дія → вибух → травма або загибель',
+     leaves:[
+      ['Підійшов чи наступив на міну', 'вибух: тяжкі травми ніг, ампутація кінцівок'],
+      ['Підняв, переніс, розбирав «знахідку»', 'вибух у руках: травми рук, обличчя й очей, загибель'],
+      ['Кинув у вогонь, ударив, жбурнув камінням', 'нагрівання чи удар спричиняють вибух'],
+      ['Пішов далі замість повернутися власними слідами', 'підрив на іншій міні поблизу'],
+      ['Не попередив інших і не відвів людей', 'постраждали люди поруч: осколки летять на десятки й сотні метрів'],
+      ['Приніс «сувенір» додому чи до школи', 'загроза для родини, друзів, однокласників'],
+      ['Пережив вибух або став його свідком', 'психологічна травма: страх, тривога, тривале відновлення'],
+      ['Зберігав чи переносив боєприпаси', 'відповідальність за законом (ст. 263 Кримінального кодексу України)']
+     ]},
+    {n:5, c:'var(--c5)', icon:'shield', q:'Як діяти?', t:'Правила поведінки під час виявлення ВНП',
+     sum:'Не підходь · Не чіпай · Телефонуй 101',
+     leaves:[
+      ['Зупинись, щойно помітив підозрілий предмет чи ознаки', 'поруч можуть бути інші ВНП, кожен крок — ризик'],
+      ['Не підходь до предмета', 'міна може спрацювати від натискання чи розтяжки поруч', 'НЕ ПІДХОДЬ'],
+      ['Не бери в руки, не пересувай, не кидай, не стукай, не розпалюй поруч вогонь', 'рух, удар чи нагрівання можуть спричинити вибух', 'НЕ ЧІПАЙ'],
+      ['Повертайся назад власними слідами', 'шлях, яким ти вже пройшов, безпечніший'],
+      ['Відійди щонайменше на 100 м і сховайся за укриттям', 'осколки розлітаються на великі відстані'],
+      ['Не користуйся телефоном чи рацією біля предмета', 'радіосигнал може спровокувати вибух саморобного пристрою'],
+      ['З безпечного місця телефонуй 101 (ДСНС) або 102 (поліція); дитина — одразу скажи дорослим', 'знешкоджувати ВНП можуть лише фахівці-сапери', 'ТЕЛЕФОНУЙ 101'],
+      ['Повідом, що, де і коли виявив; попередь інших і не підпускай людей', 'сапери швидше знайдуть предмет, а люди поруч не постраждають'],
+      ['Дочекайся фахівців; надалі ходи лише перевіреними стежками й не збирай «сувенірів»', 'небезпеки простіше уникнути, ніж ліквідувати її наслідки']
+     ]}
+  ];
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
+
+  var host = document.getElementById('branches');
+  host.innerHTML = BRANCHES.map(function(b){
+    return '<section class="branch" style="--c:'+b.c+'" data-n="'+b.n+'">'+
+      '<div class="head"><span class="num">'+b.n+'</span>'+
+        '<div class="top"><div><div class="q">'+esc(b.q)+'</div><h2>'+esc(b.t)+'</h2></div>'+
+        '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[b.icon]+'</svg></span></div>'+
+        '<p class="sum">'+esc(b.sum)+'</p></div>'+
+      '<ul class="leaves">'+b.leaves.map(function(l){
+        return '<li class="leaf" tabindex="0">'+(l[2]?'<span class="tag">'+esc(l[2])+'</span>':'')+
+          '<b>'+esc(l[0])+'</b><span class="why"><i>→</i> '+esc(l[1])+'</span></li>';
+      }).join('')+'</ul></section>';
+  }).join('');
+
+  var wrap = document.getElementById('mapWrap');
+  var map = document.getElementById('map');
+  var svg = document.getElementById('wires');
+  var root = document.getElementById('root');
+  var CANVAS = 1560, STACK_BELOW = 1180;
+  var scale = 1;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function colorOf(el){ return getComputedStyle(el).getPropertyValue('--c').trim() || '#0b1a3d'; }
+  function box(el, base){
+    var r = el.getBoundingClientRect();
+    return {l:(r.left-base.left)/scale, t:(r.top-base.top)/scale, w:r.width/scale, h:r.height/scale};
+  }
+  function add(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    svg.appendChild(e); return e;
+  }
+
+  function draw(){
+    var stacked = map.classList.contains('stacked');
+    svg.innerHTML = '';
+    svg.setAttribute('width', map.offsetWidth);
+    svg.setAttribute('height', map.offsetHeight);
+    var defs = add('defs', {});
+    var mk = document.createElementNS(NS, 'marker');
+    mk.setAttribute('id','ah'); mk.setAttribute('viewBox','0 0 10 10'); mk.setAttribute('refX','8'); mk.setAttribute('refY','5');
+    mk.setAttribute('markerWidth','5'); mk.setAttribute('markerHeight','5'); mk.setAttribute('orient','auto');
+    var mp = document.createElementNS(NS,'path'); mp.setAttribute('d','M0 0 L10 5 L0 10 z'); mp.setAttribute('fill','#0b1a3d');
+    mk.appendChild(mp); defs.appendChild(mk);
+
+    var base = map.getBoundingClientRect();
+    var R = box(root, base);
+    var branches = Array.prototype.slice.call(host.querySelectorAll('.branch'));
+    var heads = branches.map(function(b){ return b.querySelector('.head'); });
+
+    branches.forEach(function(br, i){
+      var col = colorOf(br);
+      var H = box(heads[i], base);
+
+      if (!stacked){
+        /* центр → гілка */
+        var x0 = R.l + R.w*(0.16 + i*0.17), y0 = R.t + R.h - 2;
+        var x1 = H.l + H.w/2, y1 = H.t + 2;
+        add('path', {d:'M'+x0+' '+y0+' C '+x0+' '+(y0+75)+', '+x1+' '+(y1-75)+', '+x1+' '+y1,
+          fill:'none', stroke:col, 'stroke-width':7, 'stroke-linecap':'round'});
+        add('circle', {cx:x0, cy:y0+3, r:7, fill:col, stroke:'#fff', 'stroke-width':3});
+        /* стрілка до наступної гілки: порядок міркування */
+        if (i < heads.length-1){
+          var N = box(heads[i+1], base);
+          var ya = H.t + Math.min(H.h, N.h)/2;
+          add('path', {d:'M'+(H.l+H.w+5)+' '+ya+' H '+(N.l-6), fill:'none', stroke:'#0b1a3d',
+            'stroke-width':3.2, 'stroke-linecap':'round', 'marker-end':'url(#ah)'});
+        }
+      }
+
+      /* гілка → пункти */
+      var leaves = Array.prototype.slice.call(br.querySelectorAll('.leaf'));
+      if (!leaves.length) return;
+      var sx = H.l + 17, sy = H.t + H.h;
+      var ys = leaves.map(function(lf){ var L = box(lf, base); return {y:L.t + 19, x:L.l}; });
+      var last = ys[ys.length-1];
+      add('path', {d:'M'+sx+' '+sy+' V '+(last.y-9)+' Q '+sx+' '+last.y+' '+(sx+9)+' '+last.y+' H '+last.x,
+        fill:'none', stroke:col, 'stroke-width':3.5, 'stroke-linecap':'round', 'stroke-linejoin':'round', opacity:.85});
+      ys.slice(0,-1).forEach(function(p){
+        add('path', {d:'M'+sx+' '+p.y+' H '+p.x, fill:'none', stroke:col, 'stroke-width':3, 'stroke-linecap':'round', opacity:.85});
+      });
+      ys.forEach(function(p){ add('circle', {cx:p.x, cy:p.y, r:4.5, fill:col}); });
+    });
+  }
+
+  function equalizeHeads(on){
+    var heads = host.querySelectorAll('.head');
+    var hs = Array.prototype.map.call(heads, function(h){ h.style.minHeight=''; return h.offsetHeight; });
+    if (!on) return;
+    var m = Math.max.apply(null, hs);
+    Array.prototype.forEach.call(heads, function(h){ h.style.minHeight = m+'px'; });
+  }
+
+  function layout(){
+    var W = wrap.clientWidth;
+    var stacked = W < STACK_BELOW;
+    map.classList.toggle('stacked', stacked);
+    if (stacked){
+      scale = 1;
+      map.style.transform = '';
+      wrap.style.height = '';
+      equalizeHeads(false);
+    } else {
+      equalizeHeads(true);
+      scale = Math.min(1, W / CANVAS);
+      map.style.transform = 'scale('+scale+')';
+      map.style.marginLeft = (scale === 1 && W > CANVAS) ? ((W - CANVAS)/2)+'px' : '0';
+      wrap.style.height = Math.ceil(map.offsetHeight * scale) + 'px';
+    }
+    draw();
+  }
+
+  var raf = 0;
+  function schedule(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); }
+  window.addEventListener('resize', schedule);
+  if (window.ResizeObserver){ new ResizeObserver(schedule).observe(host); }
+  if (document.fonts && document.fonts.ready){ document.fonts.ready.then(schedule); }
+  window.addEventListener('load', schedule);
+
+  /* режим самоперевірки: пояснення «→» приховані, клік по пункту відкриває */
+  var tg = document.getElementById('toggleWhy');
+  tg.addEventListener('click', function(){
+    var on = document.body.classList.toggle('hide-why');
+    tg.setAttribute('aria-pressed', on ? 'true' : 'false');
+    tg.textContent = on ? 'Показати всі пояснення' : 'Режим самоперевірки';
+    host.querySelectorAll('.leaf.open').forEach(function(l){ l.classList.remove('open'); });
+    schedule();
+  });
+  host.addEventListener('click', function(e){
+    if (!document.body.classList.contains('hide-why')) return;
+    var lf = e.target.closest('.leaf'); if (!lf) return;
+    lf.classList.toggle('open'); schedule();
+  });
+  host.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('leaf') && document.body.classList.contains('hide-why')){
+      e.preventDefault(); e.target.classList.toggle('open'); schedule();
+    }
+  });
+
+  if (/[?&]export=1/.test(location.search)) document.body.classList.add('exporting');
+  layout();
+})();
+</script>
+</body>
+</html>
